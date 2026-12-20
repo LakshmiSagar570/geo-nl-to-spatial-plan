@@ -1,0 +1,5 @@
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+datasets>=2.20
+shapely>=2.0

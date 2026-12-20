@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "epochs": 2.0,
+ "seed": 13,
+ "train_rows": 5019,
+ "items": 360,
+ "item_hash": "fb842e0edea77b7d",
+ "train_hash": "7a57857a538409cf",
+ "train_minutes": 47.2,
+ "wall_minutes": 53.8,
+ "adapter": "/kaggle/working/v3_out/adapter_v3"
+}
