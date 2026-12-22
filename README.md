@@ -140,4 +140,4 @@ test = v.build_test()          # 360 items
 
 ## License
 
-No license is attached yet. Until one is added, the default is all rights reserved.
+This project is licensed under the [MIT License](LICENSE).
