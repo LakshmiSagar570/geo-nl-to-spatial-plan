@@ -8,6 +8,12 @@ operation in it is correct, so a right answer produced by the wrong operations d
 Result on the held-out benchmark: **356 of 360 questions (98.9%) get every decision right**,
 against 0 of 360 for the untuned base model.
 
+![Every-decision-correct score for the four arms on the same 360 items](figures/fig1-headline.png)
+
+*Figure 1. Every-decision-correct score on the same 360 held-out items, from `results/EVAL_V3.json`.
+The base model's zero is a format failure: it wraps the plan in an envelope, and the stripped arm
+still gets no item fully right.*
+
 ## The task
 
 Each item gives the model a schema card (tables, columns, types, sample values) and a question such as:
@@ -60,13 +66,35 @@ From `results/EVAL_V3.json`, 360 items:
 Per shape, tuned out of 60: `dir_topk` 60, `neg_filter` 59, `attr_spatial` 60, `two_spatial` 60,
 `agg_attr` 58, `compose3` 59.
 
+![Correct items out of 60 for each of the six shapes](figures/fig2-per-shape.png)
+
+*Figure 2. Correct items out of 60, by shape. The third arm, the base model, is 0 of 60 in all six,
+so it is named here rather than drawn. The validators cost 11 items on `dir_topk`, every one a
+direction the model had already right.*
+
 Per decision, tuned: aggregate function 119/120, attribute operator 240/240, attribute value 240/240,
 direction 60/60, geo count 240/240, geo predicate 240/240, group by 118/120, limit 119/120.
+
+![Per-decision accuracy for the tuned model and the base model](figures/fig3-per-decision.png)
+
+*Figure 3. Decisions right, by decision type, for the tuned arm and the base arm with its envelope
+stripped. The base arm is shown this way because its raw output never validates; the decision counts
+are the only place its partial credit is visible.*
 
 **Where the score does not come from memorised structure.** 96 of the 360 test items share a plan
 skeleton (same operations, columns and limits, entity values masked) with some training row. On the
 264 items whose skeleton never appears in training, the tuned model is 262 correct, 99.2%. The score
 is higher on the unseen-structure subset, not lower.
+
+![Score split by whether the plan skeleton appears in training](figures/fig4-unseen-structure.png)
+
+*Figure 4. The 360 items split by whether the item's plan skeleton appears in training. Two misses in
+each group; the unseen-structure subset scores slightly higher.*
+
+![The four items the tuned model misses, by failure reason](figures/fig5-misses.png)
+
+*Figure 5. All four misses, by the reason the harness records: two `group_by` columns the schema does
+not have, one plan that differs from gold, one plan with the right rows and the wrong operations.*
 
 ## Contamination check
 
@@ -104,6 +132,9 @@ PYTHONPATH=../src python3 ../src/geo_eval_v3.py \
 
 # contamination check
 cd .. && python3 src/contamination_check.py data/train_v3_items.json data/hard_v3_items.json
+
+# the figures in this README, drawn from results/EVAL_V3.json and the data files
+python3 figures/make-figures.py
 
 # full run: base predictions, LoRA training, tuned predictions, scoring
 python src/run_v3.py
